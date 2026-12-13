@@ -15,4 +15,10 @@ export default defineConfig({
       '/socket.io': { target: SERVER, ws: true },
     },
   },
+  test: {
+    environment: 'jsdom',
+    setupFiles: ['./src/test/setup.js'],
+    include: ['src/**/*.test.{js,jsx}'],
+    restoreMocks: true,
+  },
 });

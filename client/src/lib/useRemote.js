@@ -15,7 +15,8 @@ export function useRemote(token, onUnauthorized) {
   useEffect(() => {
     if (!token) return undefined;
     setStatus('connecting');
-    const socket = io({ auth: { token } });
+    // WebSocket straight away: no long-polling handshake to upgrade from (and no upgrade to race).
+    const socket = io({ auth: { token }, transports: ['websocket'] });
     socketRef.current = socket;
 
     socket.on('connect', async () => {

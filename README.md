@@ -115,7 +115,8 @@ server/
   src/system.js    Volume, brightness, power
   src/screen.js    Screen capture worker manager
   src/capture.ps1  Screen capture worker
-  test/            Unit tests (node --test)
+  test/            Unit + integration tests (node --test)
+e2e/               Playwright end-to-end tests + fake-PC test server
 scripts/           Autostart install/uninstall
 run.bat / run.sh   One-command start
 ```
@@ -125,10 +126,28 @@ run.bat / run.sh   One-command start
 ```bash
 npm install
 npm run dev     # server with auto-restart on :3000 + Vite hot reload on :5173
-npm test        # server unit tests
 ```
 
 In dev, open `http://<pc-ip>:5173` on your phone. Vite forwards `/api` and the socket to the server.
+
+## Tests
+
+```bash
+npm test            # everything below
+npm run test:unit   # server (node --test) + client (Vitest), ~10 s
+npm run test:e2e    # Playwright on an emulated Pixel 7 and iPhone 14, ~2 min
+```
+
+None of the tests touch your real mouse, keyboard, volume or power button. The server's devices are injected, and the tests swap in recording fakes and assert exactly what the phone would have done to the PC.
+
+| Suite | Where | What it covers |
+| --- | --- | --- |
+| Server unit | `server/test/*.test.js` | Auth and lockout, frame-stream parsing, payload validation, key whitelist |
+| Server integration | `server/test/app.integration.test.js` | The real Express + Socket.IO app over HTTP/WebSocket: login, token checks, every socket event, clamping, rejected payloads, multi-phone sync, binary frames. On Windows it also runs the **real** capture worker. |
+| Client unit | `client/src/**/*.test.{js,jsx}` | Keyboard diffing (autocorrect, backspace, shortcuts), Controls (sliders, power confirmations), Login, App session handling |
+| End-to-end | `e2e/*.spec.js` | Built app + real server with a fake PC, on two phones: sign-in, live stream, tap/double-tap/hold/drag/pinch/scroll, trackpad gestures, keyboard, controls, power confirmations, multi-phone sync, layout in portrait and landscape, and no console errors |
+
+The e2e run saves screenshots of every screen to `e2e/screenshots/`, and the HTML report goes to `e2e/report/`. CI runs the full suite on Windows for every pull request.
 
 ## Limitations
 

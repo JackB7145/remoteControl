@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* Phones in landscape: compact chrome so the screen stream gets the height. */
+@custom-variant short (@media (max-height: 500px));
+
 @theme {
   --color-accent: #d64545;
   --color-accent-strong: #e85a5a;

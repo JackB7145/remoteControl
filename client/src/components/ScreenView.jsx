@@ -225,8 +225,13 @@ export default function ScreenView({ request, emit, active, quality }) {
     };
 
     const onDown = (e) => {
-      if (!ready()) return;
-      el.setPointerCapture(e.pointerId);
+      // Taps on overlaid controls (the Fit button) belong to them, not to the PC.
+      if (!ready() || e.target.closest('button')) return;
+      try {
+        el.setPointerCapture(e.pointerId); // keep receiving moves if the finger leaves the element
+      } catch {
+        // Synthetic or already-released pointers can't be captured; tracking still works.
+      }
       const p = local(e);
       pointers.set(e.pointerId, { ...p, sx: p.x, sy: p.y });
 
@@ -361,6 +366,7 @@ export default function ScreenView({ request, emit, active, quality }) {
 
       <svg
         ref={cursorRef}
+        data-testid="remote-cursor"
         className="pointer-events-none absolute top-0 left-0 hidden drop-shadow"
         width="18"
         height="18"

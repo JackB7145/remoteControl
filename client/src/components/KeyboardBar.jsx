@@ -87,14 +87,14 @@ export default function KeyboardBar({ emit }) {
 
   return (
     <div className="flex flex-col gap-2 border-t border-line bg-surface px-3 pt-2 pb-2">
-      <div className="flex gap-1.5 overflow-x-auto">
+      <div className="grid grid-cols-6 gap-1.5">
         {MODIFIERS.map(({ id, label }) => (
           <button
             key={id}
             type="button"
             onPointerDown={(e) => e.preventDefault()} // keep the phone keyboard open
             onClick={() => toggleMod(id)}
-            className={`h-9 min-w-12 rounded-lg px-2 text-xs font-semibold ${
+            className={`h-10 rounded-lg text-xs font-semibold ${
               mods.includes(id) ? 'bg-accent text-white' : 'bg-raised text-white/80'
             }`}
           >
@@ -108,7 +108,7 @@ export default function KeyboardBar({ emit }) {
             aria-label={aria}
             onPointerDown={(e) => e.preventDefault()}
             onClick={() => press(key)}
-            className="flex h-9 min-w-10 items-center justify-center rounded-lg bg-raised px-2 text-xs font-semibold text-white/80 active:bg-line"
+            className="flex h-10 items-center justify-center rounded-lg bg-raised text-xs font-semibold text-white/80 active:bg-line"
           >
             {label}
           </button>

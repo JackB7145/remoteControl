@@ -15,11 +15,14 @@
     "serve": "npm --workspace server start",
     "build": "npm --workspace client run build",
     "dev": "concurrently -k -n server,client -c red,blue \"npm --workspace server run dev\" \"npm --workspace client run dev\"",
-    "test": "npm --workspace server test",
+    "test": "npm run test:unit && npm run test:e2e",
     "autostart:install": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/install-autostart.ps1",
-    "autostart:remove": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/uninstall-autostart.ps1"
+    "autostart:remove": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/uninstall-autostart.ps1",
+    "test:unit": "npm --workspace server test && npm --workspace client test",
+    "test:e2e": "playwright test"
   },
   "devDependencies": {
+    "@playwright/test": "^1.66.0",
     "concurrently": "^9.2.5"
   }
 }

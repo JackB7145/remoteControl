@@ -71,7 +71,8 @@ function LevelSlider({ label, icon: Icon, value, onChange, trailing }) {
         }}
       />
       <span className="w-9 shrink-0 text-right font-mono text-sm tabular-nums">{local}</span>
-      {trailing}
+      {/* Same width on every row (even without a button) so the sliders line up. */}
+      <div className="flex w-20 shrink-0 justify-end">{trailing}</div>
     </div>
   );
 }
@@ -196,9 +197,12 @@ export default function Controls({ host, setHost, emit, request, settings, setSe
       </Section>
 
       <Section title="Settings">
-        <label className="mb-1 block text-sm">Trackpad speed</label>
+        <label htmlFor="trackpad-speed" className="mb-1 block text-sm">
+          Trackpad speed
+        </label>
         <div className="flex items-center gap-3">
           <input
+            id="trackpad-speed"
             type="range"
             min="0.5"
             max="3"

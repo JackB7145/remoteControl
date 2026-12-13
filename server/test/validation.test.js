@@ -8,7 +8,7 @@ test('number() clamps and rejects non-numbers', () => {
   assert.equal(number('5', 0, 10, 'x'), 5);
   assert.equal(number(99, 0, 10, 'x'), 10);
   assert.equal(number(-3, 0, 10, 'x'), 0);
-  for (const bad of [NaN, Infinity, 'abc', undefined, {}]) {
+  for (const bad of [NaN, Infinity, 'abc', undefined, {}, null, '', '  ', true, false, []]) {
     assert.throws(() => number(bad, 0, 10, 'x'), ValidationError);
   }
 });

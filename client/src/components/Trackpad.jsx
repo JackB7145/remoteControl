@@ -48,7 +48,11 @@ export default function Trackpad({ emit, sensitivity }) {
     };
 
     const onDown = (e) => {
-      el.setPointerCapture(e.pointerId);
+      try {
+        el.setPointerCapture(e.pointerId); // keep receiving moves if the finger leaves the element
+      } catch {
+        // Synthetic or already-released pointers can't be captured; tracking still works.
+      }
       pointers.set(e.pointerId, { x: e.clientX, y: e.clientY, sx: e.clientX, sy: e.clientY });
 
       if (pointers.size === 1) {
@@ -141,6 +145,7 @@ export default function Trackpad({ emit, sensitivity }) {
     <div className="flex h-full flex-col gap-3 p-3">
       <div
         ref={surfaceRef}
+        data-testid="trackpad-surface"
         className="relative flex flex-1 items-center justify-center rounded-3xl border border-line bg-surface"
         style={{ touchAction: 'none' }}
       >

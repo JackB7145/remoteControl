@@ -44,11 +44,11 @@ function Remote({ token, onSignOut, onUnauthorized }) {
 
   return (
     <div className="flex h-full flex-col">
-      <header className="flex items-center gap-3 border-b border-line bg-surface px-4 pt-safe pb-2">
+      <header className="flex items-center gap-3 border-b border-line bg-surface px-4 pt-safe pb-2 short:pt-1 short:pb-1">
         <span className={`size-2.5 shrink-0 rounded-full ${dot}`} aria-hidden="true" />
         <div className="min-w-0 flex-1">
           <p className="truncate text-sm font-semibold">{host?.hostname ?? 'Universal Remote'}</p>
-          <p className="flex items-center gap-1 text-xs text-muted">
+          <p className="flex items-center gap-1 text-xs text-muted short:sr-only">
             <Icon className="size-3" aria-hidden="true" /> {label}
           </p>
         </div>
@@ -58,7 +58,7 @@ function Remote({ token, onSignOut, onUnauthorized }) {
             onClick={() => setKeyboard((k) => !k)}
             aria-pressed={keyboard}
             aria-label="Keyboard"
-            className={`flex size-10 items-center justify-center rounded-xl ${keyboard ? 'bg-accent text-white' : 'bg-raised'}`}
+            className={`flex size-10 items-center justify-center rounded-xl short:size-8 ${keyboard ? 'bg-accent text-white' : 'bg-raised'}`}
           >
             <Keyboard className="size-5" />
           </button>
@@ -93,7 +93,7 @@ function Remote({ token, onSignOut, onUnauthorized }) {
             type="button"
             onClick={() => setTab(id)}
             aria-current={tab === id ? 'page' : undefined}
-            className={`flex flex-col items-center gap-0.5 py-1.5 text-[11px] font-medium ${
+            className={`flex min-h-11 flex-col items-center justify-center gap-0.5 py-1.5 text-[11px] font-medium short:flex-row short:gap-1.5 short:py-0 ${
               tab === id ? 'text-accent-strong' : 'text-muted'
             }`}
           >

@@ -13,7 +13,8 @@ export class ValidationError extends Error {}
 
 /** A finite number clamped to [min, max], or a ValidationError. */
 export function number(value, min, max, field) {
-  const n = Number(value);
+  // Only real numbers or numeric strings: Number(null), Number('') and Number(true) would sneak through as 0/1.
+  const n = typeof value === 'number' || (typeof value === 'string' && value.trim() !== '') ? Number(value) : NaN;
   if (!Number.isFinite(n)) throw new ValidationError(`${field} must be a number`);
   return Math.min(max, Math.max(min, n));
 }
@@ -23,7 +24,7 @@ export function oneOf(value, allowed, field) {
   return value;
 }
 
-export function registerHandlers(io, socket, { input, system, screen }) {
+export function registerHandlers(io, socket, { input, system, screen, logger = console, powerDelayMs = 300 }) {
   /** Registers an event; replies through the ack callback when the client asked for one. */
   const on = (event, handler) => {
     socket.on(event, async (payload, ack) => {
@@ -32,7 +33,7 @@ export function registerHandlers(io, socket, { input, system, screen }) {
         const result = await handler(payload ?? {});
         if (typeof ack === 'function') ack({ ok: true, ...result });
       } catch (err) {
-        if (!(err instanceof ValidationError)) console.error(`${event}: ${err.message}`);
+        if (!(err instanceof ValidationError)) logger.error(`${event}: ${err.message}`);
         if (typeof ack === 'function') ack({ ok: false, error: err.message });
       }
     });
@@ -95,8 +96,8 @@ export function registerHandlers(io, socket, { input, system, screen }) {
   // Power: ack first so the phone hears back before the PC goes away.
   on('power', ({ action }) => {
     oneOf(action, new Set(POWER_ACTIONS), 'action');
-    console.log(`Power action "${action}" requested by ${socket.handshake.address}`);
-    setTimeout(() => system.power(action), 300);
+    logger.log(`Power action "${action}" requested by ${socket.handshake.address}`);
+    setTimeout(() => system.power(action), powerDelayMs);
   });
 
   // Screen
