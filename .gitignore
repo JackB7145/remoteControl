@@ -1,3 +1,7 @@
-node_modules
-.bat
+node_modules/
+client/dist/
 .env
+*.log
+e2e/results/
+e2e/report/
+e2e/screenshots/

@@ -1,19 +1,19 @@
 {
   "name": "Universal Remote",
-  "description": "Real-time web-based remote control system for executing PC commands",
-  "fullDescription": "Universal Remote provides a secure, real-time web dashboard for remotely controlling a PC’s actions. Built with React, Express, and Socket.IO, it enables direct command execution, live status updates, and task scheduling. Designed for instant responsiveness with a minimal backend footprint.",
-  "techStack": ["React", "Express", "Socket.IO", "Node.js", "TailwindCSS"],
+  "description": "Phone-based remote desktop for a Windows PC: live screen, touch input, keyboard and system controls",
+  "fullDescription": "Universal Remote turns a phone into a remote desktop for a Windows PC. A single Node.js process serves an installable React web app and a Socket.IO channel on one port. The phone streams the PC's screen through a pull-based, backpressure-aware JPEG pipeline (a persistent PowerShell/GDI+ capture worker), and sends mouse, keyboard and system commands that are injected through Win32 SendInput via koffi. Access is protected by a passcode with per-IP rate limiting and strict payload validation, and works from anywhere over Tailscale.",
+  "techStack": ["React", "Vite", "TailwindCSS", "Node.js", "Express", "Socket.IO", "koffi (Win32 FFI)", "PowerShell"],
   "features": [
-    "Real-time PC control using bidirectional WebSockets",
-    "Custom command queueing and execution monitoring",
-    "Role-based access control for security",
-    "Interactive dashboard built with React and TailwindCSS",
-    "Task scheduling via host-side cron integration",
-    "Low-latency event handling under 100ms"
+    "Live screen streaming with tap-to-click, hover, drag, pinch-to-zoom and two-finger scroll",
+    "Laptop-style trackpad with acceleration, multi-finger taps and hold-to-drag",
+    "Phone keyboard input with Unicode text and Ctrl/Alt/Shift/Win shortcuts",
+    "Volume, mute, media keys, brightness (laptops) and confirmed power actions",
+    "Passcode login with per-IP lockout and whitelisted, validated socket commands",
+    "Single server and port, one-command start, Windows autostart and installable PWA"
   ],
   "metrics": {
-    "commits": "24",
-    "pullRequests": "3",
-    "linesOfCode": "~3,900"
+    "commits": "9",
+    "pullRequests": "2",
+    "linesOfCode": "~2,500"
   }
 }
